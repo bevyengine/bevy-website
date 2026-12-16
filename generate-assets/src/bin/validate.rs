@@ -153,11 +153,7 @@ fn has_forbidden_formatting(string: &str) -> bool {
         return true;
     }
     let re = Regex::new(r"\[(.+)\]\(((?:/|https?://)[\w\d./?=#]+)\)").unwrap();
-    if re.is_match(string) {
-        return true;
-    }
-
-    false
+    re.is_match(string)
 }
 
 fn validate_image(path: &Path) -> Result<(), ValidationError> {
